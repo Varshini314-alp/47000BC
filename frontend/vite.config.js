@@ -1,3 +1,4 @@
+
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -6,19 +7,14 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   envDir: "..",
   server: {
+    host: "127.0.0.1",
     port: 5173,
     proxy: {
-      // Proxy WebSocket connections first
-      "/api/live": {
-        target: "ws://localhost:8080",
-        ws: true,
-        changeOrigin: true,
-      },
-      // Proxy all /api calls to FastAPI backend during development
       "/api": {
-        target: "http://localhost:8080",
+        target: "http://127.0.0.1:8000",
         changeOrigin: true,
         secure: false,
+        ws: true,
       },
     },
   },
